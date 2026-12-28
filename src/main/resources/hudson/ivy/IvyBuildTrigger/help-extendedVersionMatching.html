@@ -23,14 +23,15 @@ THE SOFTWARE.
 -->
 
 <div>
-    Select this checkbox if you want to allow the optional <i>branch</i> and <i>revision</i> attributes
-    of the ivy.xml module descriptor to help calculate and filter the Jenkins project dependency graph.
-    Leaving this option unchecked means that only the mandatory <i>organisation</i> and <i>module</i> 
-    attributes will be used when matching against the project ivy module descriptors.  However it also means
-    that if you have two or more projects configured in Jenkins using the same mandatory attribute
-    values in their module descriptors, and another project defines a dynamic revision dependency on one of the
-    modules, then all of the projects will match and will be considered upstream dependencies.  This is usually
-    <b>not</b> what you want if you are using Jenkins CI to build different versions (or different
-    source code branches) of the same module at the same time, and selecting this checkbox can help
-    avoid this problem.
+    <p>
+        When enabled, this option links jobs only for dynamic Ivy dependency revisions such as
+        <code>1.+</code>. The dependency branch must match the candidate job's module branch, and the Ivy
+        version matcher must accept its revision. Fixed revisions such as <code>1.0</code> do not link jobs,
+        even when the candidate revision is identical.
+    </p>
+    <p>
+        When disabled, the plugin matches jobs by organisation and module name. Multiple jobs for that module,
+        including jobs for different branches or revisions, can all become upstream dependencies.
+        This option controls the Jenkins dependency graph and does not change artifact resolution in builds.
+    </p>
 </div>

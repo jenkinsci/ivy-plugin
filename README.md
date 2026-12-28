@@ -59,9 +59,29 @@ upstream/downstream build triggers based on your Ivy dependencies.
 
 ![](docs/images/hudson_ivy_build_trigger.png)
 
-Upon building, it scans the ivy.xml and fills in the 'build other
-projects' setting, which results in output on the project page of which
-projects are upstream (depends on) and which are downstream (is a
-dependency).
+Add the **Trigger the build of other projects based on the Ivy dependency
+management system** post-build action to each Freestyle job that declares or
+produces an Ivy module. Set the descriptor path relative to the workspace and
+run each job once so Jenkins can read its descriptor. The project page shows
+the upstream and downstream jobs discovered from these descriptors.
 
 ![](docs/images/hudson_ivy_-_project_associations.png)
+
+### Troubleshooting missing upstream jobs
+
+The warning `no matching versions` means Jenkins found jobs for a module
+but none matched that dependency. Ivy can still resolve the dependency
+during the build.
+
+1. Check that the upstream job is enabled and has run with the post-build
+   action configured. Its `<info organisation="example" module="lib">`
+   matches a dependency with `org="example"` and `name="lib"`.
+2. Check **Ivy Revision Matching** in the Jenkins global configuration.
+   By default, all jobs with the same organisation and module name can
+   match, even across branches. With this option enabled, branches must
+   match and the dependency must use a dynamic revision. For example,
+   `1.+` matches a job producing `1.0`, but a fixed `1.0` does not.
+3. If the build uses custom Ivy settings, register the `ivysettings.xml`
+   file in the Jenkins global configuration and select it in the post-build
+   action. Otherwise the action uses Ivy's bundled settings. Specify an
+   Ivy properties file on the job if needed.
