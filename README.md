@@ -14,10 +14,10 @@ Here is a partial list of Apache Ivy versions and their matching inclusion in th
 | Apache Ivy version | First plugin release to include it |
 | ------------------ | ---------------------------------- |
 | 2.6.0              | [`609.v66779e68503d`](https://github.com/jenkinsci/ivy-plugin/releases/tag/609.v66779e68503d) |
-| 2.5.3              | 2.8                                |
-| 2.5.2              | 2.6                                |
-| 2.5.1              | 2.3                                |
-| 2.5.0              | 2.2                                |
+| 2.5.3              | [`2.8`](https://github.com/jenkinsci/ivy-plugin/releases/tag/ivy-2.8) |
+| 2.5.2              | [`2.6`](https://github.com/jenkinsci/ivy-plugin/releases/tag/ivy-2.6) |
+| 2.5.1              | [`2.3`](https://github.com/jenkinsci/ivy-plugin/releases/tag/ivy-2.3) |
+| 2.5.0              | [`2.2`](https://github.com/jenkinsci/ivy-plugin/releases/tag/ivy-2.2) |
 
 ## Creating an Ivy Project (added in version 1.0)
 
